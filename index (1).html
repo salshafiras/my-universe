@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152f">
+<title>My Universe ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap');
+:root{--night:#10142d;--night2:#1b2042;--lav:#b8a5d8;--gold:#f4d58d;--cream:#fff5df;--muted:#d6cce4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 10%,#37345e 0%,transparent 35%),radial-gradient(ellipse at 80% 70%,#28284d 0%,transparent 38%),linear-gradient(145deg,#0d1128,#1b1c3b 55%,#11152e);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 70% 12%,#f8dfaa 99%,transparent),radial-gradient(1px 1px at 45% 70%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 52%,#fff 99%,transparent),radial-gradient(2px 2px at 22% 82%,#d7c3ff 99%,transparent),radial-gradient(1px 1px at 60% 42%,#fff 99%,transparent);background-size:310px 260px;z-index:-1}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.panel{width:min(760px,100%);text-align:center;padding:clamp(26px,6vw,60px);border:1px solid #e9d7aa35;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #05071966;backdrop-filter:blur(8px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.68rem}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(3.4rem,10vw,6.5rem);line-height:.95;margin:18px 0;color:var(--cream)}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-size:clamp(2.1rem,6vw,3.5rem)}
+.sub{color:var(--muted);line-height:1.8;font-weight:300}
+.moon{width:90px;height:90px;border-radius:50%;margin:0 auto 22px;background:var(--gold);box-shadow:0 0 28px #f4d58d88,0 0 80px #f4d58d35;position:relative}
+.moon:after{content:"";position:absolute;width:82px;height:82px;border-radius:50%;background:#242346;left:25px;top:-12px}
+input{width:min(310px,100%);padding:14px 18px;border-radius:30px;border:1px solid #f4d58d66;background:#ffffff0c;color:white;text-align:center;outline:none;margin:20px 0 12px;letter-spacing:.08em}
+input::placeholder{color:#c9bfd6}
+.primary,.soft{border:0;border-radius:30px;padding:13px 26px;background:linear-gradient(100deg,#e7c77e,#f6e6b6);color:#25213c;font-weight:600;box-shadow:0 8px 28px #d6b46b30}
+.soft{background:#ffffff12;color:var(--cream);border:1px solid #ffffff2a;box-shadow:none}
+.error{height:20px;color:#ffc0c0;font-size:.85rem}
+#home{padding:60px 18px 90px}
+.wrap{width:min(1050px,100%);margin:auto;text-align:center}
+.section-title{font-size:clamp(2.5rem,7vw,4.3rem);margin:12px 0;color:var(--cream)}
+.intro{max-width:620px;margin:0 auto 30px;color:var(--muted);line-height:1.8}
+.constellation{width:min(620px,100%);height:auto;margin:8px auto 25px;overflow:visible}
+.star{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:filter .2s,transform .2s}
+.star:hover{filter:drop-shadow(0 0 12px #ffe4a2);transform:scale(1.25)}
+.star-label{font:12px 'DM Sans',sans-serif;fill:#f8e8c5;letter-spacing:.06em}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:28px auto;max-width:900px}
+.story{border:1px solid #e9d7aa35;background:#ffffff09;border-radius:18px;padding:18px 16px;text-align:left;cursor:pointer;transition:.2s}
+.story:hover{background:#ffffff15;transform:translateY(-3px);border-color:#f4d58d88}
+.story .num{color:var(--gold);font-size:.7rem;letter-spacing:.18em}
+.story h3{font-size:1.55rem;margin:7px 0 3px}
+.story p{color:var(--muted);font-size:.85rem;margin:0;line-height:1.5}
+.modal{position:fixed;inset:0;background:#080a1bd9;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-card{width:min(560px,100%);padding:36px 28px;border-radius:24px;background:linear-gradient(145deg,#29294f,#171b38);border:1px solid #e9d7aa55;text-align:center;box-shadow:0 20px 90px #0009}
+.modal-card h2{font-size:2.5rem;color:var(--gold);margin:12px 0}
+.modal-card p{line-height:1.9;color:var(--cream);white-space:pre-line}
+.close{margin-top:16px}
+.letter{max-width:720px;margin:30px auto;padding:clamp(25px,6vw,55px);text-align:left;border-radius:8px 26px 8px 26px;background:#fff4df;color:#40334a;box-shadow:0 20px 70px #0006;position:relative}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #c5a66c88;border-radius:5px 20px 5px 20px;pointer-events:none}
+.letter-content{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,3vw,1.45rem);line-height:1.7;white-space:pre-line}
+.letter h2{text-align:center;font-size:2.7rem;color:#8a6b8d;margin:0 0 20px}
+.footer{color:#c9bfd6;font-size:.8rem;margin-top:38px}
+.music{position:fixed;right:18px;bottom:18px;z-index:3;border:1px solid #f4d58d66;background:#171a37dd;color:var(--gold);border-radius:30px;padding:11px 16px;backdrop-filter:blur(8px)}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+@media(max-width:520px){.story-grid{grid-template-columns:1fr 1fr;gap:9px}.story{padding:14px 12px}.story h3{font-size:1.25rem}.star-label{font-size:10px}}
+</style>
+</head>
+<body>
+<section id="gate" class="screen">
+  <div class="panel">
+    <div class="moon"></div>
+    <div class="eyebrow">A little place made for us</div>
+    <h1>My Universe</h1>
+    <p class="sub">Somewhere beneath this endless sky, there is a little universe that belongs to us.</p>
+    <p class="sub">A little secret before you enter...</p>
+    <input id="password" type="password" placeholder="Our special date" autocomplete="off">
+    <br><button class="primary" onclick="enterUniverse()">Enter our universe</button>
+    <div id="error" class="error"></div>
+  </div>
+</section>
+
+<main id="home" class="hidden">
+  <div class="wrap">
+    <div class="eyebrow">A universe made of little moments</div>
+    <h1 class="section-title">My Universe</h1>
+    <p class="intro">Di antara luasnya semesta, ada cerita kecil tentang kita. Sentuh bintang-bintang di bawah ini, yaa.</p>
+    <svg class="constellation" viewBox="0 0 620 390" role="img" aria-label="A symbolic constellation made for us">
+      <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <path d="M100 260 L170 190 L235 225 L300 105 L365 150 L430 85 L515 150 L470 255 L365 285 L300 220 L235 225" fill="none" stroke="#e8cf91" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>
+      <path d="M170 190 L190 90 L300 105 M365 150 L365 285 L470 255" fill="none" stroke="#b9a5d8" stroke-width="1" opacity=".65"/>
+      <g fill="#f7df9e" filter="url(#glow)">
+        <circle class="star" data-story="0" cx="100" cy="260" r="7"/><circle class="star" data-story="1" cx="170" cy="190" r="8"/>
+        <circle class="star" data-story="2" cx="235" cy="225" r="6"/><circle class="star" data-story="3" cx="300" cy="105" r="9"/>
+        <circle class="star" data-story="4" cx="365" cy="150" r="7"/><circle class="star" data-story="5" cx="430" cy="85" r="8"/>
+        <circle class="star" data-story="6" cx="515" cy="150" r="10"/>
+      </g>
+      <g class="star-label"><text x="68" y="285">01</text><text x="145" y="220">02</text><text x="210" y="252">03</text><text x="280" y="82">04</text><text x="348" y="178">05</text><text x="412" y="62">06</text><text x="500" y="180">07</text></g>
+      <text x="310" y="350" text-anchor="middle" fill="#e9d7aa" font-family="Cormorant Garamond" font-size="19" font-style="italic">Scorpio × Leo — our little constellation</text>
+    </svg>
+    <div class="story-grid" id="storyGrid"></div>
+    <div class="nav"><button class="primary" onclick="showLetter()">Read my letter ♡</button><button class="soft" onclick="showEnding()">One last thing...</button></div>
+    <div class="footer">Made with love, under the same sky ♡</div>
+  </div>
+</main>
+
+<section id="letterPage" class="screen hidden">
+  <div class="wrap">
+    <div class="eyebrow">A letter from my heart</div>
+    <div class="letter"><div class="letter-content" id="letterText"></div></div>
+    <button class="soft" onclick="backHome()">Back to our stars</button>
+  </div>
+</section>
+
+<section id="ending" class="screen hidden">
+  <div class="panel">
+    <div class="moon"></div>
+    <div class="eyebrow">Our little moon</div>
+    <h1 style="font-size:clamp(2.8rem,8vw,5rem)">My favorite universe</h1>
+    <p class="script">Even in a universe full of stars,<br>you're still my favorite one.</p>
+    <p class="sub">Here's to more little moments, more memories, and more of us.</p>
+    <button class="soft" onclick="backHome()">Stay a little longer ♡</button>
+  </div>
+</section>
+
+<div id="storyModal" class="modal hidden" onclick="if(event.target===this)closeStory()">
+  <div class="modal-card"><div class="eyebrow" id="modalNum"></div><h2 id="modalTitle"></h2><p id="modalText"></p><button class="soft close" onclick="closeStory()">Close ♡</button></div>
+</div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play our song</button>
+<audio id="bgMusic" loop><source src="clair-de-lune.mp3" type="audio/mpeg"></audio>
+
+<script>
+const stories = [
+ {title:"The Beginning", text:"Setiap cerita punya awal. Dan salah satu hal yang aku syukuri adalah kita dipertemukan kembali. Makasih udah datang, sayang."},
+ {title:"My Favorite Person", text:"Di antara banyak hal yang terjadi setiap hari, aku bersykur ada kamu yang selalu jadi teman segalaku."},
+ {title:"Little Memories", text:"Mungkin terdengar sederhana, tapi buat aku, hal-hal kecil sama kamu, yg malah bikin aku semakin rindu:("},
+ {title:"Things I Adore", text:"Aku selalu bangga punya kamu, walau aku ga selalu bisa mengungkapkannya. Tapi kamu tau kan kamu keren (iyalah pacar siapa dulu)"},
+ {title:"Thank You", text:"Terimakasih udah selalu berusaha, selalu hadir, dan menunjukkan segala sayangmu ke aku yaa sayang."},
+ {title:"Through Every Season", text:"Semoga serumit apa pun perjalanan kita, kita tetap bisa saling menjadi rumah dan cahaya untuk satu sama lain."},
+ {title:"My Forever Star", text:"Kalau semesta punya banyak sekali bintang, aku ga akan bosen mengagumi 1 bintang paling terang ini, iyaa kamuuu."}
+];
+const letter = `Lastly..
+
+Terima kasih yaa buat segala cintaaa yg kamu kasii..
+
+Makasih udah selalu pengertian dan perhatian yaa sayang. Makasih udah bikin aku ngerasa ga sendirian hadapin dunia ini. Aku seneng bgtt jalaninnya sama kamu. Yg tadinya berat, jadi terasa ringan, karna aku punya kamu (and you are mine).
+
+Aku juga mungkin masih harus banyak belajar banyak hal. Ego, nafsu, keras kepala. Temenin aku berubah yaa sayang pelan-pelan.
+
+Makasii udah selalu sabar sama aku.
+
+IRLY,
+
+Your Vil ♡`;
+const grid=document.getElementById('storyGrid');
+stories.forEach((s,i)=>{const card=document.createElement('div');card.className='story';card.innerHTML=`<div class="num">STAR 0${i+1}</div><h3>${s.title}</h3><p>Tap to open this little memory ♡</p>`;card.onclick=()=>openStory(i);grid.appendChild(card)});
+document.querySelectorAll('.star[data-story]').forEach(el=>el.addEventListener('click',()=>openStory(Number(el.dataset.story))));
+function enterUniverse(){const v=document.getElementById('password').value.toLowerCase().replace(/\s/g,'');if(['5juli','0507'].includes(v)){document.getElementById('gate').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}else{document.getElementById('error').textContent='Hmm... coba ingat tanggal spesial kita ♡'}}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')enterUniverse()});
+function openStory(i){document.getElementById('modalNum').textContent=`A LITTLE PIECE OF US · 0${i+1}`;document.getElementById('modalTitle').textContent=stories[i].title;document.getElementById('modalText').textContent=stories[i].text;document.getElementById('storyModal').classList.remove('hidden')}
+function closeStory(){document.getElementById('storyModal').classList.add('hidden')}
+function showLetter(){document.getElementById('home').classList.add('hidden');document.getElementById('letterPage').classList.remove('hidden');document.getElementById('letterText').textContent=letter}
+function showEnding(){document.getElementById('home').classList.add('hidden');document.getElementById('ending').classList.remove('hidden')}
+function backHome(){['letterPage','ending'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('home').classList.remove('hidden')}
+let playing=false;async function toggleMusic(){const a=document.getElementById('bgMusic'),b=document.getElementById('musicBtn');if(!playing){try{await a.play();playing=true;b.textContent='♫ Pause our song'}catch(e){b.textContent='♫ Add clair-de-lune.mp3 first'}}else{a.pause();playing=false;b.textContent='♫ Play our song'}}
+</script>
+</body>
+</html>
